@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekend Wizard — AI Companion</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: System Monitor and Active Tools -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="sparkle-icon">✨</span>
+                    <h2>Wizard Board</h2>
+                </div>
+                <p class="subtitle">System Monitor & MCP Tools</p>
+            </div>
+            
+            <div class="tools-monitor">
+                <h3>ACTIVE INTEGRATIONS</h3>
+                <div class="tool-list">
+                    <div class="tool-item" id="tool-get_weather">
+                        <div class="tool-info">
+                            <i data-lucide="cloud-sun" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">get_weather</span>
+                                <span class="tool-desc">Open-Meteo API</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-book_recs">
+                        <div class="tool-info">
+                            <i data-lucide="book-open" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">book_recs</span>
+                                <span class="tool-desc">Open Library API</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-random_joke">
+                        <div class="tool-info">
+                            <i data-lucide="laugh" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">random_joke</span>
+                                <span class="tool-desc">JokeAPI (Safe Mode)</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-random_dog">
+                        <div class="tool-info">
+                            <i data-lucide="dog" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">random_dog</span>
+                                <span class="tool-desc">Dog CEO API</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-random_cat">
+                        <div class="tool-info">
+                            <i data-lucide="cat" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">random_cat</span>
+                                <span class="tool-desc">TheCatAPI</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-get_advice">
+                        <div class="tool-info">
+                            <i data-lucide="compass" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">get_advice</span>
+                                <span class="tool-desc">AdviceSlip API</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-get_riddle">
+                        <div class="tool-info">
+                            <i data-lucide="help-circle" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">get_riddle</span>
+                                <span class="tool-desc">Riddles API</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-number_trivia">
+                        <div class="tool-info">
+                            <i data-lucide="hash" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">number_trivia</span>
+                                <span class="tool-desc">NumbersAPI</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+
+                    <div class="tool-item" id="tool-trivia">
+                        <div class="tool-info">
+                            <i data-lucide="help-circle" class="tool-icon"></i>
+                            <div class="tool-meta">
+                                <span class="tool-name">trivia</span>
+                                <span class="tool-desc">Open Trivia DB</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution Logs -->
+            <div class="console-logs">
+                <h3>TOOL OUTPUT LOGS</h3>
+                <div class="logs-container" id="logs-container">
+                    <div class="log-placeholder">No tools triggered yet. Type a request!</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h1>Weekend Wizard</h1>
+                    <div class="status-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Ready to plan</span>
+                    </div>
+                </div>
+                <button class="clear-btn" id="clear-chat" title="Clear Chat History">
+                    <i data-lucide="trash-2"></i>
+                </button>
+            </header>
+
+            <!-- Message Area -->
+            <section class="messages-area" id="messages-area">
+                <!-- Welcome Message -->
+                <div class="message system-msg welcome-card">
+                    <div class="avatar">🧙‍♂️</div>
+                    <div class="content">
+                        <h2>Hello, I'm the Weekend Wizard!</h2>
+                        <p>I orchestrate multiple APIs to tailor the perfect weekend experience for you. You can ask me to do things like:</p>
+                        <ul class="suggestions">
+                            <li onclick="useSuggestion('Give me a riddle of the day and a number fact!')">
+                                🧩 Get a riddle of the day and a random number fact
+                            </li>
+                            <li onclick="useSuggestion('Give me a cat photo and a funny joke!')">
+                                🐱 Get a cat photo and a joke
+                            </li>
+                            <li onclick="useSuggestion('Find me sci-fi book recommendations and some random advice.')">
+                                📚 Get sci-fi books and a random piece of advice
+                            </li>
+                            <li onclick="useSuggestion('Give me a riddle to solve, some advice, and a trivia question.')">
+                                🧠 Get a riddle, advice, and a trivia question
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Bar -->
+            <footer class="chat-footer">
+                <form id="chat-form" class="chat-form">
+                    <div class="input-wrapper">
+                        <input type="text" id="user-input" placeholder="Ask your Wizard... (e.g. 'tell me a joke, get advice and weather in London')" autocomplete="off">
+                        <button type="submit" class="send-btn" id="send-button">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Lucide Icons initialization
+        lucide.createIcons();
+    </script>
+</body>
+</html>
